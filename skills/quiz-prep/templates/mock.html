@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Cold-mock template. Replace every <…> placeholder; keep NO answers in this file.
+     Key + rubric live in <assessment>-mock-<x>.md; keys are recomputed by <assessment>-mock-<x>-check.py.
+     Maths: run scripts/vendor-katex.sh <this folder> so quiz-assets/katex/ sits beside this page (Safari blocks ../). -->
+<title>&lt;Course&gt; &lt;assessment&gt; – Mock &lt;x&gt;</title>
+<link rel="stylesheet" href="quiz-assets/katex/katex.min.css">
+<script defer src="quiz-assets/katex/katex.min.js"></script>
+<script defer src="quiz-assets/katex/contrib/auto-render.min.js"></script>
+<style>
+:root { --bg:#eef2f5; --surface:#fff; --text:#172334; --muted:#4a5a6c; --border:#c8d2dc; --accent:#205d87; --warn:#fff5e1; --warnb:#b47412;
+  font: 17px/1.55 system-ui, sans-serif; color: var(--text); background: var(--bg); }
+@media (prefers-color-scheme: dark) { :root { --bg:#11161c; --surface:#1a222b; --text:#e3e9ef; --muted:#9fb0c0; --border:#34414e; --accent:#6fb3e0; --warn:#2c2412; --warnb:#d79b3a; } }
+* { box-sizing: border-box; } body { margin: 0; }
+main { max-width: 860px; margin: 24px auto; padding: 30px 42px; background: var(--surface); border-radius: 8px; }
+h1 { margin: 0 0 .3rem; line-height: 1.2; } h2 { margin: 2rem 0 .5rem; border-top: 2px solid var(--accent); padding-top: 1rem; }
+.meta { color: var(--muted); } .notice { border-left: 4px solid var(--warnb); background: var(--warn); padding: .6rem 1rem; }
+.bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; background: var(--surface); padding: .6rem 0; border-bottom: 1px solid var(--border); }
+#clock { font: 600 1.15rem ui-monospace, monospace; min-width: 9ch; } #clock.over { color: #c0392b; }
+button { font: inherit; padding: .35rem .8rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); cursor: pointer; }
+.part { margin: 1rem 0; } .part label { display: block; }
+textarea { width: 100%; min-height: 5rem; font: 15px/1.45 ui-monospace, monospace; padding: .5rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); }
+.onpaper { font-size: .9rem; color: var(--muted); }
+#out { min-height: 12rem; }
+.katex-display { overflow-x: auto; overflow-y: hidden; }
+dialog { max-width: min(900px, 94vw); border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); padding: 14px; }
+dialog img { width: 100%; display: block; margin: 8px 0; border: 1px solid var(--border); background: #fff; }
+dialog::backdrop { background: rgba(0,0,0,.5); }
+@media (max-width: 650px) { :root { font-size: 16px; } main { margin: 0; padding: 18px; border-radius: 0; } }
+@media print { .bar, #exportBox, .onpaper { display: none; } main { margin: 0; max-width: none; } }
+</style>
+</head>
+<body><main>
+<h1>&lt;Course&gt; · &lt;Assessment&gt; · Mock &lt;x&gt;</h1>
+<p class="meta">&lt;N&gt; marks · &lt;T&gt; minutes · &lt;aids, e.g. closed book, no calculator&gt;</p>
+<p class="notice"><strong>Unofficial practice paper.</strong> Format follows unofficial recollections and the official announcement; it is not an authentic past paper.</p>
+
+<div class="bar">
+  <span id="clock">00:00</span>
+  <button id="startBtn">Start</button>
+  <button id="exportBtn">Export answers</button>
+  <button id="resetBtn">Reset my answers</button>
+</div>
+
+<!-- One <section class="q"> per question; one .part per answer box. data-id values must be unique and stable. -->
+<section class="q" data-id="q1" data-marks="6">
+  <h2>Question 1 · &lt;topic&gt; (6 marks)</h2>
+  <p>&lt;Question stem. Inline maths \(x^2\), display \[ \int_0^1 f(t)\,dt \]&gt;
+     Source: <a href="../../resources/&lt;file&gt;.pdf#page=20" data-pages="&lt;pdf-stem&gt;:20-31">Lec 2 pp. 20–31 (&lt;what the range holds&gt;)</a></p>
+  <div class="part" data-part="a"><label><strong>(a) 3 marks.</strong> &lt;part text&gt;<textarea></textarea></label>
+    <label class="onpaper"><input type="checkbox"> answered on paper</label></div>
+  <div class="part" data-part="b"><label><strong>(b) 3 marks.</strong> &lt;part text&gt;<textarea></textarea></label>
+    <label class="onpaper"><input type="checkbox"> answered on paper</label></div>
+</section>
+
+<section id="exportBox" hidden>
+  <h2>Export</h2>
+  <p class="meta">Copy this block and paste it into a fresh conversation for grading. Attach scans of anything answered on paper.</p>
+  <textarea id="out" readonly></textarea>
+  <p><button id="copyBtn">Copy</button></p>
+</section>
+
+<dialog id="srcDlg">
+  <div style="display:flex;justify-content:space-between;gap:1rem"><b id="srcTitle"></b>
+    <span><a id="srcOpen" target="_blank">Open PDF</a> <button id="srcClose">Close</button></span></div>
+  <div id="srcImgs"></div>
+</dialog>
+
+<script>
+(function () {
+  // ---- edit these three lines per paper ----
+  var PAPER = '<course> <assessment> mock <x>';
+  var KEYFILE = 'quizzes/<assessment>/<assessment>-mock-<x>.md';
+  var LIMIT_MIN = 60, PAGES_DIR = '<assessment>-pages/';
+  // -----------------------------------------
+  var NS = 'mock:' + PAPER + ':';
+  var store = {
+    get: function (k) { try { return JSON.parse(localStorage.getItem(NS + k)); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch (e) {} },
+    clear: function () { try { Object.keys(localStorage).filter(function (k) { return k.indexOf(NS) === 0; }).forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {} }
+  };
+  var parts = [].slice.call(document.querySelectorAll('.q .part'));
+  function pid(p) { return p.closest('.q').dataset.id + p.dataset.part; }
+
+  // answers + "on paper" toggles: restore, then autosave on every change
+  parts.forEach(function (p) {
+    var ta = p.querySelector('textarea'), cb = p.querySelector('input[type=checkbox]'), s = store.get('a:' + pid(p)) || {};
+    ta.value = s.text || ''; cb.checked = !!s.paper;
+    function save() { store.set('a:' + pid(p), { text: ta.value, paper: cb.checked }); }
+    ta.addEventListener('input', save); cb.addEventListener('change', save);
+  });
+
+  // timer: elapsed survives reloads (started-at timestamp + accumulated ms)
+  var clock = document.getElementById('clock'), btn = document.getElementById('startBtn');
+  var t = store.get('timer') || { acc: 0, since: null };
+  function elapsed() { return t.acc + (t.since ? Date.now() - t.since : 0); }
+  function fmt(ms) { var s = Math.floor(ms / 1000); return ('0' + Math.floor(s / 60)).slice(-2) + ':' + ('0' + s % 60).slice(-2); }
+  function tick() { var ms = elapsed(); clock.textContent = fmt(ms) + ' / ' + LIMIT_MIN + ':00'; clock.classList.toggle('over', ms > LIMIT_MIN * 60000); btn.textContent = t.since ? 'Pause' : (t.acc ? 'Resume' : 'Start'); }
+  btn.onclick = function () { if (t.since) { t.acc = elapsed(); t.since = null; } else { t.since = Date.now(); } store.set('timer', t); tick(); };
+  setInterval(tick, 1000); tick();
+
+  // export: one plain-text block a fresh conversation can grade from
+  document.getElementById('exportBtn').onclick = function () {
+    var lines = ['PAPER: ' + PAPER, 'KEY: ' + KEYFILE, 'ELAPSED: ' + fmt(elapsed()) + ' (limit ' + LIMIT_MIN + ' min)', ''];
+    document.querySelectorAll('.q').forEach(function (q) {
+      lines.push('== ' + q.dataset.id.toUpperCase() + ' (' + q.dataset.marks + ' marks)');
+      q.querySelectorAll('.part').forEach(function (p) {
+        var txt = p.querySelector('textarea').value.trim(), paper = p.querySelector('input[type=checkbox]').checked;
+        lines.push('(' + p.dataset.part + ') ' + (paper ? '<on paper – see scan>' + (txt ? ' ' + txt : '') : (txt || '<blank>')));
+      });
+      lines.push('');
+    });
+    var box = document.getElementById('exportBox'); box.hidden = false;
+    document.getElementById('out').value = lines.join('\n'); box.scrollIntoView();
+  };
+  document.getElementById('copyBtn').onclick = function () { var o = document.getElementById('out'); o.select(); try { navigator.clipboard.writeText(o.value); } catch (e) { document.execCommand('copy'); } };
+  document.getElementById('resetBtn').onclick = function () {
+    if (!confirm('Clear all answers and the timer for this paper?')) return;
+    store.clear(); location.reload();
+  };
+
+  // citation pop-ups: any link with data-pages set to stem:first-last or stem:3,5,9
+  var dlg = document.getElementById('srcDlg');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-pages]'); if (!a) return; e.preventDefault();
+    var sp = a.dataset.pages.split(':'), box = document.getElementById('srcImgs'), nums = [];
+    sp[1].split(',').forEach(function (r) { var ab = r.split('-').map(Number); for (var i = ab[0]; i <= (ab[1] || ab[0]); i++) nums.push(i); });
+    box.innerHTML = '';
+    nums.forEach(function (n) { var img = document.createElement('img'); img.loading = 'lazy'; img.alt = sp[0] + ' page ' + n; img.src = PAGES_DIR + sp[0] + '-p' + ('00' + n).slice(-3) + '.jpg'; box.appendChild(img); });
+    document.getElementById('srcTitle').textContent = a.textContent;
+    document.getElementById('srcOpen').href = a.getAttribute('href'); dlg.showModal();
+  });
+  document.getElementById('srcClose').onclick = function () { dlg.close(); };
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+  // maths (KaTeX auto-render, if vendored)
+  window.addEventListener('load', function () {
+    if (window.renderMathInElement) renderMathInElement(document.querySelector('main'), {
+      delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false });
+  });
+})();
+</script>
+</main></body>
+</html>

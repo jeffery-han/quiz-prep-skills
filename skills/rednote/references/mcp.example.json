@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "rednote": {
+      "command": "/opt/homebrew/bin/npx",
+      "args": ["-y", "rednote-mcp", "--stdio"],
+      "env": { "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin" }
+    }
+  }
+}
