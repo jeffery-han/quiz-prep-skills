@@ -40,7 +40,20 @@ Read this before building or editing any learner-facing HTML page (primer, mock,
 - Turn slide lists into explanation around one organising idea (e.g. "rate sensors integrate and drift; absolute references correct them").
 - Collapse each slide conflict into one short pitfall or exam-tip callout that states the answer to give.
 - Keep process labels out of learner text (`generated`, "checked with sympy", "machine transcript"). Tell the learner only what affects trust ("supplementary example", "unofficial recollection").
-- Put each worked example inline where it is needed, as a visually distinct block.
+- Put each worked example inline where it is needed, as a visually distinct block. State the complete **Question** before the **Solution**; never open with an unmotivated substitution ("change $b_1 \to 10+\Delta$").
+- Never open a topic with a formula box. Fixed order: (1) the exam-style question the formula answers, in full, with its citation; (2) a symbol table (symbol, meaning, value in that question); (3) the picture or timeline, as a table; (4) the base equation; (5) each derived result built from it, with why. A formula whose letters the learner has not met is unreadable, however correct.
+- Keep every check block self-contained: restate the given values (and redraw any grid, tableau or matrix it builds on) inside the block. Before handing over, grep checks for "same as", "above", "worked example", "previous" and fix each.
+- Print the formulas each question needs beside it, in every worked example, check and hidden solution, including formulas the exam supplies on a formula sheet: the learner studies without that sheet. Show only the formulas that question uses, badged "provided" or "memorise".
+
+### Show every process as tables
+
+A procedure written as a paragraph cannot be followed. Show every multi-step method as the tables you would draw on paper.
+
+- Before the method, define its working objects with one small concrete table: what a row, a column and an entry mean, and the key terms.
+- Lay out a worked example as a sequence of tables, one per stage, each headed with what that stage does (e.g. simplex tableaux with a ratio column, a branch-and-bound node table, a payoff table with helper columns).
+- Highlight the deciding entry in each table (pivot, chosen branch, winner); keep prose to the reason for each step.
+- Hidden solutions use the same tables but show a different stage from the lesson's worked example.
+- The checker recomputes every number in every table.
 
 ### Depth follows the assessment scope
 
@@ -74,4 +87,6 @@ Read this before building or editing any learner-facing HTML page (primer, mock,
 - KaTeX does not render inside attributes such as `data-feedback`: use Unicode math there.
 - If a build step splits HTML with a tag regex, keep raw `<` and `>` out of attributes and maths (`\lt`, `\gt`, entities).
 - Show matrices as display math; give `.katex-display` `overflow-x: auto`.
+- Break multi-part display equations with `\begin{aligned} … \end{aligned}` instead of one long scrolling line.
+- Do not put display maths mid-sentence where trailing punctuation (`, so`, `.`) orphans onto its own line: finish the lead-in sentence with a colon, then the display block.
 - Before handing off, open the page and confirm: no maths errors, no horizontal overflow at phone width, every check accepts its key and rejects a wrong value.

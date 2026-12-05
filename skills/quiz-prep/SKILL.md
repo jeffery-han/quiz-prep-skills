@@ -63,7 +63,7 @@ A mock built on stale sources teaches wrong formulas and misses topics.
 
 Start from `templates/intel.md`. Check sources in this order:
 
-1. **Official past papers.** Reserve the two most recent for the last two steps of the final protocol; do not reuse their numbers in mocks.
+1. **Official past papers**: the highest-priority source for a final. If none are local, fetch them (or ask the learner for them) before writing intel, a primer or a mock, and say so up front; never build final material from unofficial archives while official papers are unfetched. Reserve the two most recent for the last two steps of the final protocol; do not reuse their numbers in mocks.
 2. **Lecturer statements**: the announcement, and scope or "this will be tested" remarks in transcripts (cite week and file).
 3. **Peer material**: tutor decks, class chat exports, shared archives.
 4. **Social-media recollections**, e.g. RedNote via the `rednote` skill in this repository.
@@ -86,7 +86,7 @@ Everything from student recollection is unofficial: label it so in every file it
 
 ## Step 3 – Light primer
 
-`<assessment>-primer.html`: per in-scope topic, the idea in two or three sentences, the formulas, one worked example, one or two checks with immediate feedback. No long derivations. Link to an existing study page instead of rewriting it. Skip topics the learner already passes.
+`<assessment>-primer.html`: per in-scope topic, the idea in two or three sentences, the base equations, then each derived formula as a short derivation chain from them (a few lines, collapsible; full proofs stay out), one worked example, one or two checks with immediate feedback. Link to an existing study page instead of rewriting it. Skip topics the learner already passes.
 
 **When the learner asks for more explanation of one part**, rebuild that part from zero, answer in chat, then fold it into the page as a collapsible "Start here" block:
 
@@ -130,6 +130,7 @@ Mark against the rubric part by part and state the total.
 - Separate arithmetic slips from concept errors.
 - State how sure each mark is: *derivable* (mark firmly), *convention-dependent* (say what the course material supports), or *disputed* (show both readings and which is safer to write).
 - Where the learner was wrong, show the correct derivation, not only the answer.
+- Save the grading as `<assessment>/<paper>-attempt-<date>-marked.md`, one per sitting, extended as later questions are graded: marks by rubric item, a transcription of what was written (tables, matrices, key numbers), the verdict and correct value for each lost mark, and mistakes-log numbers. Later sessions read this file instead of re-reading the scan.
 
 ## Step 7 – Retrain on every mistake (most of the time goes here)
 
