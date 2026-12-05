@@ -25,12 +25,12 @@ Read this before building or editing any learner-facing HTML page (primer, mock,
   - macOS (no poppler needed): `swift scripts/render-pdf-pages.swift in.pdf out-dir/<pdf-stem> [first] [last]`. Watch for `/Rotate` pages; do not pipe the renderer into `head` (SIGPIPE kills it).
   - Linux: `pdftoppm -jpeg -r 110 -f 20 -l 31 in.pdf out-dir/<pdf-stem>-p` then rename to `-pNNN.jpg`.
 - A citation for a topic covers the **whole section** that teaches it, from its heading to its last worked example, with no pages skipped inside the range. Cite where a general form is defined, not only the one-case intro. A narrow range is fine only for one specific item, labelled as such. Separate adjacent links with " · ".
-- The checker asserts every target PDF and every image exists (`templates/check.py` does). Spot-check that each page shows the cited content.
+- The checker asserts every target PDF and every image exists (`templates/check.py` does), and should fail on a gap inside a cited page range. Spot-check that each page shows the cited content.
 
 ## Layout
 
 - Self-contained and offline; light and dark colour tokens (`prefers-color-scheme`); reuse the palette of the course's existing pages.
-- More than a few sections: a sticky 270px contents sidebar (`grid-template-columns: 270px minmax(0,1fr)`; `position: sticky; height: 100vh; overflow-y: auto`) with one link per section built from the headings, a per-section `done/total` score that turns green when complete, and links to sibling pages. Content column `min-width: 0`. Under 860px the sidebar moves to the top as a two-column link grid.
+- More than a few sections: a sticky 270px contents sidebar (`grid-template-columns: 270px minmax(0,1fr)`; `position: sticky; height: 100vh; overflow-y: auto`) with one link per section built from the headings, a per-section `done/total` score that turns green when complete, and links to sibling pages. Content column `min-width: 0`. Under 860px the sidebar moves to the top as a two-column link grid. Do not keep a second inline contents box.
 
 ## Checklist
 
@@ -59,7 +59,7 @@ A procedure written as a paragraph cannot be followed. Show every multi-step met
 
 - Full depth (every step, a real check) for what is examined: named key points, examinable derivations, definitions a True/False item can test. A short gist and one concept check for background and slides the lecturer called "not tested".
 - Mark every part with a visible depth badge ("Quiz focus", "Idea only"), explained once at the top.
-- Do not drill arithmetic the assessment cannot ask for (e.g. log calculations in a no-calculator quiz). Do not use folding to hide over-long text: rewrite background short.
+- Do not drill arithmetic the assessment cannot ask for (e.g. log calculations in a no-calculator quiz). Keep needed reference formulas in a collapsed "reference" block, but do not use folding to hide over-long text: rewrite background short.
 - When a check is replaced, give it a new legend: saved progress is keyed by legend.
 
 ### Exercises that teach
