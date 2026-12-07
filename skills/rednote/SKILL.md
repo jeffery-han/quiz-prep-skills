@@ -20,7 +20,7 @@ RedNote does not welcome automated access. Its user agreement and community rule
 
 ## Pick a route
 
-Use the first one the user has agreed to; fall back on failure.
+Use the first one the user has agreed to; fall back on failure. If `study-sources.md` (from the `study-setup` skill) sets social media to `manual` or `none`, use only the manual route or skip RedNote; do not offer automation.
 
 0. **Manual route** (no automation, no account risk): the user searches RedNote themselves and pastes note text, links or screenshots. This skill then does only the write-up below.
 1. **MCP route** (fastest, no clicking): tools `search_notes`, `get_note_content`, `get_note_comments`, `login` from the `rednote-mcp` server. Setup and troubleshooting: `references/mcp-setup.md`. If a call fails on auth, ask the user to re-run the login (`rednote-mcp init`, a QR scan), then continue.

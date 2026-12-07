@@ -54,7 +54,8 @@ If the project has its own conventions file (`AGENTS.md`, `CLAUDE.md`, a course 
 
 A mock built on stale sources teaches wrong formulas and misses topics.
 
-- If the course LMS has a sync tool or skill available, run it: slides, lecture transcripts, announcements, assessment pages. Otherwise ask the learner for what is missing.
+- Read `study-sources.md` in the course folder and its parent (course rows override parent rows). It says where each source lives, how to collect it, and its collect level: `auto` collect, `ask` ask once this session first, `manual` never automate (tell the learner what is missing and where to drop it), `none` skip. If there is none, offer the `study-setup` skill once, then treat every source as `ask`.
+- Within those levels, run the course platform's sync tool or skill if one is installed: slides, lecture transcripts, announcements, assessment pages. Otherwise ask the learner for what is missing.
 - List every lecture week and slide deck up to the assessment and mark each **local** or **missing**. Tell the learner what is missing before continuing.
 - Never report an item as "not posted" without having actually looked (a screenshot of the page, not an assumption).
 - Read the official announcement for date, venue, duration, format, aids and scope. Record them with their source.

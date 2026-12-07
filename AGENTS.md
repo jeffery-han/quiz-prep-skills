@@ -1,11 +1,12 @@
 # AGENTS.md
 
-This repository ships two agent skills. If your agent has no skill loader, use this file as the router.
+This repository ships three agent skills. If your agent has no skill loader, use this file as the router.
 
 | When the user wants… | Read and follow |
 |---|---|
 | Practice questions, a mock or predicted paper, grading of an attempt, exam/quiz preparation | `skills/quiz-prep/SKILL.md` (and, before building any HTML page, `skills/quiz-prep/references/html-pages.md`) |
 | What people on 小红书 / RedNote say about something (exam recollections, reviews, tips) | `skills/rednote/SKILL.md` |
+| Set up their school: where course materials live and which may be collected automatically | `skills/study-setup/SKILL.md` |
 
 Paths inside a `SKILL.md` are relative to that file's folder.
 
