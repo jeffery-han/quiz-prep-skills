@@ -2,6 +2,8 @@
 
 The MCP route uses the npm package [`rednote-mcp`](https://www.npmjs.com/package/rednote-mcp) (Playwright-driven). Tools: `search_notes`, `get_note_content`, `get_note_comments`, `login`.
 
+> **Account risk.** This server drives RedNote automatically with your login cookie. RedNote restricts automated access, so the account you log in with can be rate-limited, restricted or banned. Read "Platform risk" in `../SKILL.md` before installing. The manual route (you search, the agent writes up) carries no such risk.
+
 ## 1. One-time install
 
 ```sh

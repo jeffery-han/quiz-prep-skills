@@ -66,7 +66,7 @@ Start from `templates/intel.md`. Check sources in this order:
 1. **Official past papers**: the highest-priority source for a final. If none are local, fetch them (or ask the learner for them) before writing intel, a primer or a mock, and say so up front; never build final material from unofficial archives while official papers are unfetched. Reserve the two most recent for the last two steps of the final protocol; do not reuse their numbers in mocks.
 2. **Lecturer statements**: the announcement, and scope or "this will be tested" remarks in transcripts (cite week and file).
 3. **Peer material**: tutor decks, class chat exports, shared archives.
-4. **Social-media recollections**, e.g. RedNote via the `rednote` skill in this repository.
+4. **Social-media recollections**, e.g. RedNote via the `rednote` skill in this repository. Its automated routes put the user's RedNote account at risk: follow its "Platform risk" section (consent first, or the manual route).
 
 Classify every claim:
 

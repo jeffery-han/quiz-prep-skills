@@ -22,6 +22,8 @@ cd quiz-prep-skills && ./install.sh
 
 Optional: the faster RedNote route is an MCP server. Setup takes about two minutes: [`skills/rednote/references/mcp-setup.md`](skills/rednote/references/mcp-setup.md). Without it, `rednote` drives a browser instead.
 
+> **Account risk.** RedNote restricts automated access. The MCP and browser routes use your own logged-in account, which can be rate-limited, restricted or banned by RedNote. The skill asks before automating and stops at the first captcha or "abnormal activity" notice. The manual route (you search, paste the notes, the agent writes up) avoids the risk entirely.
+
 ## Use
 
 Ask your agent things like:
@@ -62,6 +64,8 @@ Requirements: `python3` for the checkers. The PDF renderer needs macOS (`swift`)
 两个开箱即用的 agent 技能，适用于 Claude Code、Codex 及其他 agent：`quiz-prep` 负责完整的备考流程（同步资料 → 收集往年考题情报 → 简短预习 → 无答案模拟卷 → 批改 → 逐题错题重练 → 写回笔记），`rednote` 负责只读检索小红书上的考试回忆和经验帖，并标注可信度。安装：`git clone` 后运行 `./install.sh`。小红书 MCP 的配置见 `skills/rednote/references/mcp-setup.md`。
 
 所有小红书和学生回忆的内容一律标注为**非官方**。日期、地点、评分规则请以官方公告为准。
+
+**账号风险提醒**：小红书限制自动化访问和内容抓取。MCP 和浏览器两种自动化方式用的都是你自己登录的账号，可能被小红书限流、限制功能甚至封号。`rednote` 会在自动搜索前先征得你的同意，一旦出现验证码或「异常」提示就立即停止。最稳妥的是手动方式：你自己搜，把帖子内容或截图贴给 agent，由它整理。
 
 ## License
 
